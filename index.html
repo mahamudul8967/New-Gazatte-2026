@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friends Knittings Ltd (FKL) | বেতন বৃদ্ধি ক্যালকুলেটর (২০২৬)</title>
+<meta name="description" content="Friends Knittings Ltd (FKL) শ্রমিক ও কর্মচারী বেতন বৃদ্ধি ও বাল্ক Excel ক্যালকুলেটর। Created by Jakaria Imtiaz.">
+<meta name="author" content="Jakaria Imtiaz">
+<meta name="copyright" content="Created by Jakaria Imtiaz">
+
+<style>
+:root{
+  --bg:#f0f4f6;--bg-accent:#e2eeee;--card:#ffffff;--ink:#0f242c;--ink-soft:#334b54;--muted:#5e757f;
+  --line:#d5e0e4;--line-soft:#e8eff2;--navy:#063a40;--teal:#0d5f66;--teal-bright:#12808a;--teal-soft:#e3f2f3;
+  --indigo:#4f46e5;--indigo-dark:#3730a3;--emerald:#059669;--emerald-dark:#047857;--amber:#e5972e;
+  --amber-dark:#b87012;--amber-bright:#f5b041;--amber-soft:#fef4e2;--green:#167a63;--soft:#f2f6f8;
+  --warn:#b43d27;--shadow-sm:0 2px 8px rgba(6,58,64,.06);--shadow-md:0 10px 28px rgba(6,58,64,.08),0 2px 6px rgba(6,58,64,.04);
+  --shadow-lg:0 18px 42px rgba(6,58,64,.14);--radius:16px;--radius-lg:22px;color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1518;--bg-accent:#0f2026;--card:#122026;--ink:#e8f1f4;--ink-soft:#bfd0d6;--muted:#8aa2ac;
+    --line:#243942;--line-soft:#1b2d35;--navy:#6ed0d8;--teal:#1ca0ab;--teal-bright:#48c5cf;--teal-soft:#142f34;
+    --amber:#f5b041;--amber-dark:#c27814;--amber-bright:#ffc766;--amber-soft:#332612;--green:#4dd4b3;--soft:#172830;--warn:#ff8e78;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1518;--bg-accent:#0f2026;--card:#122026;--ink:#e8f1f4;--ink-soft:#bfd0d6;--muted:#8aa2ac;
+  --line:#243942;--line-soft:#1b2d35;--navy:#6ed0d8;--teal:#1ca0ab;--teal-bright:#48c5cf;--teal-soft:#142f34;
+  --amber:#f5b041;--amber-dark:#c27814;--amber-bright:#ffc766;--amber-soft:#332612;--green:#4dd4b3;--soft:#172830;--warn:#ff8e78;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:940px;margin:0 auto;padding:22px 16px 68px}
+.brand{position:relative;overflow:hidden;text-align:center;background:linear-gradient(135deg,#042e33 0%,#0a4f56 58%,#0d6269 100%);color:#fff;border-radius:var(--radius-lg);padding:28px 22px 24px;margin-bottom:20px;box-shadow:var(--shadow-lg)}
+.brand-sub{font-size:1.35rem;font-weight:800;margin-top:4px}
+.brand-dept{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.82rem;font-weight:600}
+.theme-toggle{position:absolute;top:14px;right:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font:700 12px/1 system-ui;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow-md)}
+.ttl{font-size:1.08rem;margin:0 0 10px;color:var(--navy);font-weight:700}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media (max-width:560px){.mode-grid{grid-template-columns:1fr}}
+.mode-card{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+.mode-card.on{border-color:var(--amber);background:var(--amber-soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+.field-label{display:block;font-weight:700;margin-bottom:6px;font-size:.92rem}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--amber);background:var(--card)}
+.bulk-dropzone{border:2px dashed var(--line);background:var(--teal-soft);border-radius:16px;padding:18px;margin:14px 0}
+.bulk-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:580px){.bulk-actions{grid-template-columns:1fr}}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:14px;border:none;font:inherit;font-weight:800;cursor:pointer;text-align:center}
+.cta-template{background:#0f172a;color:#f8fafc}
+.cta-upload{background:var(--card);border:2px dashed var(--teal);color:var(--navy)}
+.cta-export{background:linear-gradient(135deg,#10b981,var(--emerald));color:#fff}
+.hero{background:linear-gradient(135deg,#042e33,#0b555d);color:#fff;border-radius:var(--radius-lg);padding:24px;margin-bottom:18px;text-align:center}
+.hero .big{font-size:2.4rem;font-weight:800;color:var(--amber-bright)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat .v{font-size:1.15rem;font-weight:800;color:var(--navy)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:800;background:var(--amber-soft)}
+.hidden{display:none}
+.err{color:var(--warn);font-weight:700;margin-top:8px}
+.small{color:var(--muted);font-size:.86rem}
+.command-dock{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.dock-btn{flex:1;min-width:130px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.dock-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.badge-info{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:var(--teal-soft);color:var(--navy);font-size:.84rem;font-weight:700}
+.credit{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+@media print{.theme-toggle,.command-dock,#bulkCard{display:none!important}body{background:#fff;color:#000}.card,.hero{box-shadow:none;border:1px solid #ccc;color:#000;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <button type="button" class="theme-toggle" id="themeToggle">ডার্ক / লাইট</button>
+    <div style="font-weight:800;letter-spacing:.08em">FRIENDS KNITTINGS LTD (FKL)</div>
+    <div class="brand-sub">শ্রমিক ও কর্মচারী বেতন বৃদ্ধি ক্যালকুলেটর (২০২৬)</div>
+    <div class="brand-dept">HR &amp; Compliance Department</div>
+  </header>
+
+  <section class="card">
+    <div class="mode-grid">
+      <button type="button" class="mode-card on" id="modeKa"><b>তফসিল-ক: শ্রমিক</b><span class="small">গ্রেড ১–৪ ও শিক্ষানবিশ</span></button>
+      <button type="button" class="mode-card" id="modeKha"><b>তফসিল-খ: কর্মচারী</b><span class="small">গ্রেড ১–৪ ও শিক্ষানবিশ</span></button>
+    </div>
+
+    <div class="grid">
+      <div style="grid-column:1/-1">
+        <label class="field-label" for="desigInput">পদবি নির্বাচন / লিখুন (বাংলা বা ইংরেজি) — অটো তফসিল ও গ্রেড</label>
+        <input id="desigInput" list="desigList" placeholder="যেমন: Operator, অপারেটর, Helper, হেলপার, Accountant, Security Guard..." autocomplete="off">
+        <datalist id="desigList"></datalist>
+        <div id="desigMatchInfo" class="badge-info hidden"></div>
+      </div>
+      <div>
+        <label class="field-label" for="gross">বর্তমান মোট বেতন / Gross (টাকা) *</label>
+        <input id="gross" type="text" inputmode="decimal" placeholder="যেমন ১৭,৫০০">
+      </div>
+      <div>
+        <label class="field-label" for="doj">যোগদানের তারিখ *</label>
+        <input id="doj" type="date">
+      </div>
+      <div style="grid-column:1/-1">
+        <label class="field-label" for="grade">গ্রেড নির্বাচন *</label>
+        <select id="grade"></select>
+      </div>
+    </div>
+
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:700">উন্নত অপশন: প্রকৃত বর্তমান বেতন ভাঙন</summary>
+      <div class="grid3" style="margin-top:12px">
+        <div><label class="field-label" for="curBasic">মূল মজুরি</label><input id="curBasic" type="text" inputmode="decimal"></div>
+        <div><label class="field-label" for="curHouse">বাড়িভাড়া</label><input id="curHouse" type="text" inputmode="decimal"></div>
+        <div><label class="field-label" for="curMed">চিকিৎসা ভাতা</label><input id="curMed" type="text" inputmode="decimal" value="750"></div>
+        <div><label class="field-label" for="curTr">যাতায়াত ভাতা</label><input id="curTr" type="text" inputmode="decimal" value="450"></div>
+        <div><label class="field-label" for="curFood">খাদ্য ভাতা</label><input id="curFood" type="text" inputmode="decimal" value="1250"></div>
+      </div>
+    </details>
+    <div class="err" id="err"></div>
+  </section>
+
+  <div id="out" class="hidden">
+    <div class="hero">
+      <div>নতুন মোট মজুরি (মাসিক)</div>
+      <div class="big" id="finalGross"></div>
+      <div id="deltaTxt"></div>
+    </div>
+    <div class="command-dock">
+      <button type="button" class="dock-btn on" id="tabT">টেবিল দৃশ্য</button>
+      <button type="button" class="dock-btn" id="tabC">ধাপে ধাপে (কার্ড)</button>
+      <button type="button" class="dock-btn" onclick="window.print()">প্রিন্ট করুন</button>
+    </div>
+    <div id="viewT">
+      <div class="card"><h2 class="ttl">ধাপভিত্তিক হিসাব (মাসিক, টাকা)</h2><div class="tablewrap"><table id="main"></table></div><div class="small" id="incNote" style="margin-top:8px"></div></div>
+      <div class="card"><h2 class="ttl">সমন্বয় বিস্তারিত</h2><div class="tablewrap"><table id="t4"></table></div><div class="small" id="floorNote" style="margin-top:8px"></div></div>
+    </div>
+    <div id="viewC" class="hidden">
+      <div class="card"><h2 class="ttl">১. বর্তমান বেতন</h2><div class="tablewrap"><table id="s1"></table></div></div>
+      <div class="card"><h2 class="ttl">২. ৫% ইনক্রিমেন্ট</h2><div class="tablewrap"><table id="s2"></table></div><div class="small" id="incNote2"></div></div>
+      <div class="card"><h2 class="ttl">৩. ইনক্রিমেন্ট-পরবর্তী</h2><div class="tablewrap"><table id="s3"></table></div></div>
+      <div class="card"><h2 class="ttl">৪. সমন্বয়</h2><div class="tablewrap"><table id="s4"></table></div><div class="small" id="floorNote2"></div></div>
+      <div class="card"><h2 class="ttl">৫. নতুন কাঠামো</h2><div class="tablewrap"><table id="s5"></table></div></div>
+    </div>
+  </div>
+
+  <section class="card" id="bulkCard">
+    <h2 class="ttl">বাল্ক বেতন হিসাব (Excel Upload — পদবি অটো-ম্যাপিং ও লাইভ ফর্মুলাসহ Export)</h2>
+    <p class="sub">Excel-এ <b>Designation</b> কলাম থাকলে Category/Grade না দিলেও পদবি দেখেই স্বয়ংক্রিয়ভাবে তফসিল, গ্রেড ও গেজেট সর্বনিম্ন নির্ধারণ হবে। Export করা ফাইলে <b>Excel সূত্র (Formulas)</b> থাকবে, তাই বেতন বদলালে সব হিসাব অটো আপডেট হবে।</p>
+    <div class="bulk-dropzone">
+      <div class="bulk-actions">
+        <button type="button" class="cta-btn cta-template" id="templateBtn">Excel নমুনা ডাউনলোড (.xlsx)</button>
+        <label class="cta-btn cta-upload" for="excelFile">Excel (.xlsx) আপলোড</label>
+        <input id="excelFile" type="file" accept=".xlsx" style="display:none">
+      </div>
+    </div>
+    <div class="small" id="bulkStatus">প্রথমে নমুনা ফাইল ডাউনলোড করে তথ্য পূরণ করুন।</div>
+    <div id="bulkStats" class="stats hidden">
+      <div class="stat"><div>মোট বৈধ রেকর্ড</div><div class="v" id="stTotal">0</div></div>
+      <div class="stat"><div>৫% ইনক্রিমেন্ট</div><div class="v" id="stInc">0</div></div>
+      <div class="stat"><div>বর্তমান মোট ব্যয়</div><div class="v" id="stOld">0</div></div>
+      <div class="stat"><div>মোট মাসিক বৃদ্ধি</div><div class="v" id="stDelta">0</div></div>
+    </div>
+    <div class="tablewrap" id="bulkTableWrap" style="display:none;margin-top:12px"><table id="bulkTable"></table></div>
+    <button type="button" class="cta-btn cta-export" id="exportBtn" style="display:none;margin-top:14px">সম্পূর্ণ হিসাব Excel ডাউনলোড (সূত্রসহ)</button>
+  </section>
+
+  <footer class="credit"><b>Friends Knittings Ltd (FKL)</b><br>HR &amp; Compliance Department<br>Created by Jakaria Imtiaz</footer>
+</div>
+
+<script>
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  const r=document.documentElement;
+  r.setAttribute('data-theme', r.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+</script>
+
+<script>
+(function(){
+  const BN='০১২৩৪৫৬৭৮৯', OLD_DEF={med:750,tr:450,food:1250}, NEW={med:1000,tr:730,food:1500}, NEW_SUM=3230;
+  const SCHEDULES={
+    Ka:[
+      {code:'1',label:'গ্রেড-১: ২১,৫০০',min:21500,trainee:false},
+      {code:'2',label:'গ্রেড-২: ২০,০০০',min:20000,trainee:false},
+      {code:'3',label:'গ্রেড-৩: ১৯,২০২',min:19202,trainee:false},
+      {code:'4',label:'গ্রেড-৪: ১৭,০০০',min:17000,trainee:false},
+      {code:'Trainee',label:'শিক্ষানবিশ শ্রমিক: ১৩,৫০৫',min:13505,trainee:true}
+    ],
+    Kha:[
+      {code:'1',label:'গ্রেড-১: ২৬,৩০০',min:26300,trainee:false},
+      {code:'2',label:'গ্রেড-২: ২২,০১০',min:22010,trainee:false},
+      {code:'3',label:'গ্রেড-৩: ২১,০০৫',min:21005,trainee:false},
+      {code:'4',label:'গ্রেড-৪: ১৭,৪৫০',min:17450,trainee:false},
+      {code:'Trainee',label:'শিক্ষানবিশ কর্মচারী: ১৩,৬১০',min:13610,trainee:true}
+    ]
+  };
+
+  // সম্পূর্ণ পদবি ম্যাপিং (তফসিল-ক ও তফসিল-খ, বাংলা ও ইংরেজি)
+  const DESIGNATIONS=[
+    // Schedule Ka - Grade 1
+    {name:'প্যাটার্ন মাস্টার',mode:'Ka',grade:'1'},{name:'Pattern Master',mode:'Ka',grade:'1'},
+    {name:'চিফ কোয়ালিটি কন্ট্রোলার',mode:'Ka',grade:'1'},{name:'Chief Quality Controller',mode:'Ka',grade:'1'},
+    {name:'চিফ মেকানিক',mode:'Ka',grade:'1'},{name:'Chief Mechanic',mode:'Ka',grade:'1'},
+    {name:'চিফ ইলেকট্রিশিয়ান',mode:'Ka',grade:'1'},{name:'Chief Electrician',mode:'Ka',grade:'1'},
+    {name:'চিফ কাটিং মাস্টার',mode:'Ka',grade:'1'},{name:'Chief Cutting Master',mode:'Ka',grade:'1'},
+    {name:'সিনিয়র স্যাম্পল ম্যান',mode:'Ka',grade:'1'},{name:'Senior Sample Man',mode:'Ka',grade:'1'},
+    {name:'সিনিয়র সুপারভাইজার',mode:'Ka',grade:'1'},{name:'Senior Supervisor',mode:'Ka',grade:'1'},
+    {name:'লাইন চিফ',mode:'Ka',grade:'1'},{name:'Line Chief',mode:'Ka',grade:'1'},
+    // Schedule Ka - Grade 2
+    {name:'সুপারভাইজার',mode:'Ka',grade:'2'},{name:'Supervisor',mode:'Ka',grade:'2'},
+    {name:'কোয়ালিটি কন্ট্রোলার',mode:'Ka',grade:'2'},{name:'Quality Controller',mode:'Ka',grade:'2'},
+    {name:'মেকানিক',mode:'Ka',grade:'2'},{name:'Mechanic',mode:'Ka',grade:'2'},
+    {name:'ইলেকট্রিশিয়ান',mode:'Ka',grade:'2'},{name:'Electrician',mode:'Ka',grade:'2'},
+    {name:'কাটিং মাস্টার',mode:'Ka',grade:'2'},{name:'Cutting Master',mode:'Ka',grade:'2'},
+    {name:'স্যাম্পল ম্যান',mode:'Ka',grade:'2'},{name:'Sample Man',mode:'Ka',grade:'2'},
+    {name:'সিনিয়র অপারেটর',mode:'Ka',grade:'2'},{name:'Senior Operator',mode:'Ka',grade:'2'},
+    {name:'সিনিয়র ফিনিশিং ম্যান',mode:'Ka',grade:'2'},{name:'Senior Finishing Man',mode:'Ka',grade:'2'},
+    {name:'সিনিয়র আয়রন ম্যান',mode:'Ka',grade:'2'},{name:'Senior Iron Man',mode:'Ka',grade:'2'},
+    {name:'সিনিয়র কাটার',mode:'Ka',grade:'2'},{name:'Senior Cutter',mode:'Ka',grade:'2'},
+    {name:'ড্রাইভার (মেশিন)',mode:'Ka',grade:'2'},{name:'Machine Driver',mode:'Ka',grade:'2'},
+    {name:'এমব্রয়ডারি অপারেটর',mode:'Ka',grade:'2'},{name:'Embroidery Operator',mode:'Ka',grade:'2'},
+    // Schedule Ka - Grade 3
+    {name:'অপারেটর',mode:'Ka',grade:'3'},{name:'Operator',mode:'Ka',grade:'3'},
+    {name:'অপারেটর (সুইং/ওভারলক/ফ্ল্যাটলক/বারটেক)',mode:'Ka',grade:'3'},{name:'Operator (Sewing/Overlock/Flatlock/Bartack)',mode:'Ka',grade:'3'},
+    {name:'জুনিয়র মেকানিক',mode:'Ka',grade:'3'},{name:'Junior Mechanic',mode:'Ka',grade:'3'},
+    {name:'জুনিয়র ইলেকট্রিশিয়ান',mode:'Ka',grade:'3'},{name:'Junior Electrician',mode:'Ka',grade:'3'},
+    {name:'জুনিয়র কাটার',mode:'Ka',grade:'3'},{name:'Junior Cutter',mode:'Ka',grade:'3'},
+    {name:'জুনিয়র আয়রন ম্যান',mode:'Ka',grade:'3'},{name:'Junior Iron Man',mode:'Ka',grade:'3'},
+    {name:'ফোল্ডার',mode:'Ka',grade:'3'},{name:'Folder',mode:'Ka',grade:'3'},
+    {name:'প্যাকার',mode:'Ka',grade:'3'},{name:'Packer',mode:'Ka',grade:'3'},
+    {name:'কোয়ালিটি ইন্সপেক্টর',mode:'Ka',grade:'3'},{name:'Quality Inspector',mode:'Ka',grade:'3'},
+    {name:'মার্কিং ম্যান',mode:'Ka',grade:'3'},{name:'Marking Man',mode:'Ka',grade:'3'},
+    {name:'স্টিকার ম্যান',mode:'Ka',grade:'3'},{name:'Sticker Man',mode:'Ka',grade:'3'},
+    {name:'ইনপুট ম্যান',mode:'Ka',grade:'3'},{name:'Input Man',mode:'Ka',grade:'3'},
+    // Schedule Ka - Grade 4
+    {name:'হেলপার',mode:'Ka',grade:'4'},{name:'Helper',mode:'Ka',grade:'4'},
+    {name:'হেলপার / সহকারী (সুইং/কাটিং/ফিনিশিং/কোয়ালিটি/প্যাকিং)',mode:'Ka',grade:'4'},{name:'Helper / Assistant (Sewing/Cutting/Finishing/Quality/Packing)',mode:'Ka',grade:'4'},
+    {name:'লোডার',mode:'Ka',grade:'4'},{name:'Loader',mode:'Ka',grade:'4'},
+    {name:'কাটার হেলপার',mode:'Ka',grade:'4'},{name:'Cutter Helper',mode:'Ka',grade:'4'},
+    {name:'লাইনম্যান',mode:'Ka',grade:'4'},{name:'Lineman',mode:'Ka',grade:'4'},
+    {name:'পিয়ন (তফসিল-ক)',mode:'Ka',grade:'4'},{name:'Peon (Ka)',mode:'Ka',grade:'4'},
+    {name:'ক্লিনার (তফসিল-ক)',mode:'Ka',grade:'4'},{name:'Cleaner (Ka)',mode:'Ka',grade:'4'},
+    // Schedule Ka - Trainee
+    {name:'শিক্ষানবিশ শ্রমিক',mode:'Ka',grade:'Trainee'},{name:'Apprentice Worker',mode:'Ka',grade:'Trainee'},
+    // Schedule Kha - Grade 1
+    {name:'প্রধান হিসাবরক্ষক',mode:'Kha',grade:'1'},{name:'Chief Accountant',mode:'Kha',grade:'1'},
+    {name:'সিনিয়র অফিস সহকারী',mode:'Kha',grade:'1'},{name:'Senior Office Assistant',mode:'Kha',grade:'1'},
+    {name:'সিনিয়র স্টোর কিপার',mode:'Kha',grade:'1'},{name:'Senior Store Keeper',mode:'Kha',grade:'1'},
+    {name:'প্রধান নিরাপত্তা পরিদর্শক',mode:'Kha',grade:'1'},{name:'Chief Security Inspector',mode:'Kha',grade:'1'},
+    {name:'নার্স',mode:'Kha',grade:'1'},{name:'Nurse',mode:'Kha',grade:'1'},
+    {name:'মেডিকেল অ্যাসিস্ট্যান্ট',mode:'Kha',grade:'1'},{name:'Medical Assistant',mode:'Kha',grade:'1'},
+    // Schedule Kha - Grade 2
+    {name:'হিসাবরক্ষক',mode:'Kha',grade:'2'},{name:'Accountant',mode:'Kha',grade:'2'},
+    {name:'স্টোর কিপার',mode:'Kha',grade:'2'},{name:'Store Keeper',mode:'Kha',grade:'2'},
+    {name:'অফিস সহকারী',mode:'Kha',grade:'2'},{name:'Office Assistant',mode:'Kha',grade:'2'},
+    {name:'টাইপিস্ট',mode:'Kha',grade:'2'},{name:'Typist',mode:'Kha',grade:'2'},
+    {name:'কম্পিউটার অপারেটর',mode:'Kha',grade:'2'},{name:'Computer Operator',mode:'Kha',grade:'2'},
+    {name:'টেলিফোন অপারেটর',mode:'Kha',grade:'2'},{name:'Telephone Operator',mode:'Kha',grade:'2'},
+    {name:'ওয়েলফেয়ার অ্যাসিস্ট্যান্ট',mode:'Kha',grade:'2'},{name:'Welfare Assistant',mode:'Kha',grade:'2'},
+    {name:'নিরাপত্তা পরিদর্শক',mode:'Kha',grade:'2'},{name:'Security Inspector',mode:'Kha',grade:'2'},
+    {name:'ড্রাইভার (হালকা/ভারী যান)',mode:'Kha',grade:'2'},{name:'Driver (Light/Heavy Vehicle)',mode:'Kha',grade:'2'},
+    {name:'টাইম কিপার',mode:'Kha',grade:'2'},{name:'Time Keeper',mode:'Kha',grade:'2'},
+    // Schedule Kha - Grade 3
+    {name:'জুনিয়র অফিস সহকারী',mode:'Kha',grade:'3'},{name:'Junior Office Assistant',mode:'Kha',grade:'3'},
+    {name:'জুনিয়র স্টোর কিপার',mode:'Kha',grade:'3'},{name:'Junior Store Keeper',mode:'Kha',grade:'3'},
+    {name:'জুনিয়র টাইপিস্ট',mode:'Kha',grade:'3'},{name:'Junior Typist',mode:'Kha',grade:'3'},
+    {name:'ডেটা এন্ট্রি অপারেটর',mode:'Kha',grade:'3'},{name:'Data Entry Operator',mode:'Kha',grade:'3'},
+    {name:'রিসেপশনিস্ট',mode:'Kha',grade:'3'},{name:'Receptionist',mode:'Kha',grade:'3'},
+    {name:'রেকর্ড কিপার',mode:'Kha',grade:'3'},{name:'Record Keeper',mode:'Kha',grade:'3'},
+    {name:'ডেসপাচ ক্লার্ক',mode:'Kha',grade:'3'},{name:'Dispatch Clerk',mode:'Kha',grade:'3'},
+    // Schedule Kha - Grade 4
+    {name:'অফিস সহায়ক / পিয়ন',mode:'Kha',grade:'4'},{name:'অফিস সহায়ক',mode:'Kha',grade:'4'},
+    {name:'পিয়ন',mode:'Kha',grade:'4'},{name:'Peon',mode:'Kha',grade:'4'},
+    {name:'Office Helper',mode:'Kha',grade:'4'},{name:'Office Assistant / Peon',mode:'Kha',grade:'4'},
+    {name:'দারোয়ান',mode:'Kha',grade:'4'},{name:'Darwan',mode:'Kha',grade:'4'},{name:'Gatekeeper',mode:'Kha',grade:'4'},{name:'Darwan (Gatekeeper)',mode:'Kha',grade:'4'},
+    {name:'নিরাপত্তা প্রহরী',mode:'Kha',grade:'4'},{name:'Security Guard',mode:'Kha',grade:'4'},{name:'Guard',mode:'Kha',grade:'4'},
+    {name:'মালি',mode:'Kha',grade:'4'},{name:'Gardener',mode:'Kha',grade:'4'},
+    {name:'আয়া',mode:'Kha',grade:'4'},{name:'Aya',mode:'Kha',grade:'4'},{name:'Attendant',mode:'Kha',grade:'4'},{name:'Aya (Attendant)',mode:'Kha',grade:'4'},
+    {name:'পরিচ্ছন্নতাকর্মী / ক্লিনার',mode:'Kha',grade:'4'},{name:'পরিচ্ছন্নতাকর্মী',mode:'Kha',grade:'4'},
+    {name:'ক্লিনার',mode:'Kha',grade:'4'},{name:'Cleaner',mode:'Kha',grade:'4'},{name:'Cleaner (Kha)',mode:'Kha',grade:'4'},
+    // Schedule Kha - Trainee
+    {name:'শিক্ষানবিশ কর্মচারী',mode:'Kha',grade:'Trainee'},{name:'Apprentice Staff',mode:'Kha',grade:'Trainee'}
+  ];
+
+  function normalizeDesignation(text){
+    return String(text||'').toLowerCase().trim()
+      .replace(/[()（）]/g,' ').replace(/[\/|,，._-]+/g,' ')
+      .replace(/\s+/g,' ');
+  }
+  function lookupDesignation(text){
+    const q=normalizeDesignation(text);
+    if(!q) return null;
+    // Exact match always wins; Schedule-Kha grade-4 aliases are explicit above.
+    let found=DESIGNATIONS.find(d=>normalizeDesignation(d.name)===q);
+    if(found) return found;
+    // Avoid broad substring matching (e.g. "Peon" accidentally matching a Ka entry).
+    const matches=DESIGNATIONS.filter(d=>normalizeDesignation(d.name).split(' ').length>1 && normalizeDesignation(d.name).includes(q));
+    if(matches.length===1) return matches[0];
+    return null;
+  }
+
+  let curMode='Ka';
+  const $=id=>document.getElementById(id);
+  const nf=new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2,minimumFractionDigits:2});
+  const nf0=new Intl.NumberFormat('bn-BD',{maximumFractionDigits:0});
+  const r2=n=>Math.round(n*100)/100;
+  const f=n=>{n=r2(n);return Number.isInteger(n)?nf0.format(n):nf.format(n)};
+  const toLatin=s=>String(s??'').replace(/[০-৯]/g,d=>BN.indexOf(d)).replace(/[,\s৳]/g,'');
+  const fmtLocalDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  function bnDate(d){
+    const m=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    return `${String(d.getDate()).replace(/\d/g,x=>BN[x])} ${m[d.getMonth()]} ${String(d.getFullYear()).replace(/\d/g,x=>BN[x])}`;
+  }
+  function checkFivePercent(doj,isTrainee){
+    if(isTrainee) return {ok:false,reason:'শিক্ষানবিশ পর্যায়ে ৫% বার্ষিক ইনক্রিমেন্ট প্রযোজ্য নয়।'};
+    const y=doj.getFullYear(),m=doj.getMonth();
+    if(y<=2023) return {ok:true,reason:`যোগদান ${bnDate(doj)} (২০২৩ বা তার পূর্বে) — ৫% প্রযোজ্য।`};
+    if(y===2024&&m===11) return {ok:true,reason:`যোগদান ${bnDate(doj)} (ডিসেম্বর ২০২৪) — ৫% প্রযোজ্য।`};
+    if(y===2025&&m===11) return {ok:true,reason:`যোগদান ${bnDate(doj)} (ডিসেম্বর ২০২৫) — ৫% প্রযোজ্য।`};
+    return {ok:false,reason:`যোগদান ${bnDate(doj)} — ৫% প্রযোজ্য নয়।`};
+  }
+  function populateGrades(){
+    $('grade').innerHTML='<option value="">গ্রেড নির্বাচন করুন</option>'+SCHEDULES[curMode].map(g=>`<option value="${g.code}">${g.label}</option>`).join('');
+  }
+  function populateDesigList(){
+    $('desigList').innerHTML=DESIGNATIONS.map(d=>`<option value="${d.name}">তফসিল-${d.mode==='Ka'?'ক':'খ'} | গ্রেড-${d.grade}</option>`).join('');
+  }
+  function setModeUI(mode){
+    curMode=mode;
+    $('modeKa').classList.toggle('on',mode==='Ka');
+    $('modeKha').classList.toggle('on',mode==='Kha');
+    populateGrades();
+  }
+  function row(a,b,cls){return `<tr${cls?' class="'+cls+'"':''}><td>${a}</td><td class="n">${b}</td></tr>`}
+
+  $('desigInput').addEventListener('input',()=>{
+    const hit=lookupDesignation($('desigInput').value);
+    const info=$('desigMatchInfo');
+    if(hit){
+      setModeUI(hit.mode);
+      $('grade').value=hit.grade;
+      const gObj=SCHEDULES[hit.mode].find(x=>x.code===hit.grade);
+      info.textContent=`অটো নির্বাচিত: তফসিল-${hit.mode==='Ka'?'ক (শ্রমিক)':'খ (কর্মচারী)'} | গ্রেড-${hit.grade} | গেজেট সর্বনিম্ন: ${f(gObj.min)} টাকা`;
+      info.classList.remove('hidden');
+      calcSingle();
+    } else {
+      info.classList.add('hidden');
+    }
+  });
+
+  function calcSingle(){
+    const err=$('err'); err.textContent='';
+    const rawGross=toLatin($('gross').value), dojV=$('doj').value, gCode=$('grade').value;
+    if(!rawGross||!dojV||!gCode){$('out').classList.add('hidden');return;}
+    const gross=parseFloat(rawGross), p=dojV.split('-'), doj=new Date(+p[0],+p[1]-1,+p[2]);
+    const gObj=SCHEDULES[curMode].find(x=>x.code===gCode);
+    if(!gObj) return;
+    const med=Number(toLatin($('curMed').value)||OLD_DEF.med), tr=Number(toLatin($('curTr').value)||OLD_DEF.tr), food=Number(toLatin($('curFood').value)||OLD_DEF.food);
+    const oldAllowSum=med+tr+food;
+    const mBasicRaw=toLatin($('curBasic').value), mHouseRaw=toLatin($('curHouse').value);
+    let basic,house,usedManual=false;
+    if(mBasicRaw!==''){basic=parseFloat(mBasicRaw);house=mHouseRaw!==''?parseFloat(mHouseRaw):basic*0.5;usedManual=true;}
+    else{if(!isFinite(gross)||gross<=oldAllowSum){err.textContent=`মোট বেতন ${f(oldAllowSum)} টাকার বেশি হতে হবে।`;$('out').classList.add('hidden');return;}basic=(gross-oldAllowSum)/1.5;house=basic*0.5;}
+    const oldGross=usedManual?(basic+house+oldAllowSum):gross;
+    const elig=checkFivePercent(doj,gObj.trainee);
+    const inc=elig.ok?basic*0.05:0, basic3=basic+inc, house3=(usedManual&&mHouseRaw!=='')?(house+inc*0.5):basic3*0.5, g3=basic3+house3+oldAllowSum;
+    const adj=g3+2000, fin=Math.max(adj,gObj.min), b5=(fin-NEW_SUM)/1.5, h5=b5*0.5;
+    const X=v=>`<td class="n">${v}</td>`, D='<td class="n">—</td>';
+    $('main').innerHTML='<tr><th>উপাদান</th><th>বর্তমান</th><th>৫%</th><th>ইনক্রিমেন্ট পর</th><th>সমন্বয়</th><th>নতুন ২০২৬</th></tr>'+
+      `<tr><td>মূল মজুরি</td>${X(f(basic))}${elig.ok?X('+'+f(inc)):D}${X(f(basic3))}${D}${X(f(b5))}</tr>`+
+      `<tr><td>বাড়িভাড়া</td>${X(f(house))}${elig.ok?X('+'+f(inc*0.5)):D}${X(f(house3))}${D}${X(f(h5))}</tr>`+
+      `<tr><td>চিকিৎসা</td>${X(f(med))}${D}${X(f(med))}${D}${X(f(NEW.med))}</tr>`+
+      `<tr><td>যাতায়াত</td>${X(f(tr))}${D}${X(f(tr))}${D}${X(f(NEW.tr))}</tr>`+
+      `<tr><td>খাদ্য</td>${X(f(food))}${D}${X(f(food))}${D}${X(f(NEW.food))}</tr>`+
+      `<tr class="total"><td>মোট</td>${X(f(oldGross))}${elig.ok?X('+'+f(inc*1.5)):D}${X(f(g3))}${X(f(fin))}${X(f(fin))}</tr>`;
+    $('incNote').textContent=$('incNote2').textContent=elig.reason;
+    $('t4').innerHTML=row('ধাপ ৩ মোট',f(g3))+row('গেজেট সর্বনিম্ন',f(gObj.min))+row('ধাপ ৩ + ২,০০০',f(adj))+row('চূড়ান্ত',f(fin),'total');
+    $('floorNote').textContent=$('floorNote2').textContent=gObj.min>adj?'গেজেট সর্বনিম্ন প্রযোজ্য।':'২,০০০ টাকা বৃদ্ধি প্রযোজ্য।';
+    const br=(b,h,m,t,fd,tot)=>row('মূল',f(b))+row('বাড়িভাড়া',f(h))+row('চিকিৎসা',f(m))+row('যাতায়াত',f(t))+row('খাদ্য',f(fd))+row('মোট',f(tot),'total');
+    $('s1').innerHTML=br(basic,house,med,tr,food,oldGross);
+    $('s2').innerHTML=row('৫% ইনক্রিমেন্ট',elig.ok?f(inc):'প্রযোজ্য নয়','total');
+    $('s3').innerHTML=br(basic3,house3,med,tr,food,g3);
+    $('s4').innerHTML=$('t4').innerHTML;
+    $('s5').innerHTML=br(b5,h5,NEW.med,NEW.tr,NEW.food,fin);
+    $('finalGross').textContent=f(fin)+' টাকা';
+    const dl=fin-oldGross;
+    $('deltaTxt').textContent=`+${f(dl)} টাকা (${nf.format(dl/oldGross*100)}%)`;
+    $('out').classList.remove('hidden');
+  }
+  $('modeKa').onclick=()=>{setModeUI('Ka');calcSingle();};
+  $('modeKha').onclick=()=>{setModeUI('Kha');calcSingle();};
+  $('tabT').onclick=()=>{$('viewT').classList.remove('hidden');$('viewC').classList.add('hidden');$('tabT').classList.add('on');$('tabC').classList.remove('on');};
+  $('tabC').onclick=()=>{$('viewC').classList.remove('hidden');$('viewT').classList.add('hidden');$('tabC').classList.add('on');$('tabT').classList.remove('on');};
+  ['doj','gross','grade','curBasic','curHouse','curMed','curTr','curFood'].forEach(id=>$(id).addEventListener('input',calcSingle));
+  populateGrades();
+  populateDesigList();
+  window.__TCF_CALC__={SCHEDULES,OLD_DEF,NEW,NEW_SUM,DESIGNATIONS,lookupDesignation,fmtLocalDate,toLatin,checkFivePercent};
+})();
+</script>
+
+<script>
+(function(){'use strict';
+const enc=new TextEncoder(), dec=new TextDecoder();
+const xmlesc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function crc32(data){let c=-1;for(let b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^-1)>>>0;}
+function wr16(d,o,n){d[o]=n&255;d[o+1]=n>>>8&255;}
+function wr32(d,o,n){wr16(d,o,n);wr16(d,o+2,n>>>16);}
+function rd16(d,o){return d[o]|d[o+1]<<8;}
+function rd32(d,o){return (d[o]|d[o+1]<<8|d[o+2]<<16|d[o+3]<<24)>>>0;}
+function join(parts){let n=parts.reduce((a,v)=>a+v.length,0),out=new Uint8Array(n),p=0;for(let v of parts){out.set(v,p);p+=v.length;}return out;}
+function zipStore(files){
+  let out=[],central=[],pos=0;
+  for(let [name,content] of Object.entries(files)){
+    const n=enc.encode(name),d=enc.encode(content),crc=crc32(d),loc=new Uint8Array(30+n.length),cent=new Uint8Array(46+n.length);
+    wr32(loc,0,0x04034b50);wr16(loc,4,20);wr16(loc,8,0);wr32(loc,14,crc);wr32(loc,18,d.length);wr32(loc,22,d.length);wr16(loc,26,n.length);loc.set(n,30);
+    wr32(cent,0,0x02014b50);wr16(cent,4,20);wr16(cent,6,20);wr32(cent,16,crc);wr32(cent,20,d.length);wr32(cent,24,d.length);wr16(cent,28,n.length);wr32(cent,42,pos);cent.set(n,46);
+    out.push(loc,d);central.push(cent);pos+=loc.length+d.length;
+  }
+  const c=join(central),tail=new Uint8Array(22);
+  wr32(tail,0,0x06054b50);wr16(tail,8,central.length);wr16(tail,10,central.length);wr32(tail,12,c.length);wr32(tail,16,pos);
+  return join([...out,c,tail]);
+}
+async function unzip(bytes){
+  const files={};let end=-1;
+  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(rd32(bytes,i)===0x06054b50){end=i;break;}}
+  if(end<0)throw Error('সঠিক XLSX ZIP ফাইল নয়।');
+  let count=rd16(bytes,end+10),at=rd32(bytes,end+16);
+  for(let k=0;k<count;k++){
+    let method=rd16(bytes,at+10),size=rd32(bytes,at+20),nl=rd16(bytes,at+28),el=rd16(bytes,at+30),cl=rd16(bytes,at+32),off=rd32(bytes,at+42);
+    let name=dec.decode(bytes.subarray(at+46,at+46+nl));at+=46+nl+el+cl;
+    if(name.startsWith('xl/')||name==='[Content_Types].xml'){
+      let p=off+30+rd16(bytes,off+26)+rd16(bytes,off+28),b=bytes.slice(p,p+size);
+      if(method===8){b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());}
+      files[name]=dec.decode(b);
+    }
+  }
+  return files;
+}
+const xml=t=>(new DOMParser()).parseFromString(t,'application/xml');
+function colIndex(ref){let s=(ref||'').match(/^[A-Z]+/i);if(!s)return -1;let n=0;for(let c of s[0].toUpperCase())n=n*26+c.charCodeAt(0)-64;return n-1;}
+function cellValue(node,strings){
+  let type=node.getAttribute('t'),v=node.getElementsByTagName('v')[0],inline=node.getElementsByTagName('is')[0];
+  if(type==='inlineStr'&&inline)return inline.textContent||'';
+  if(!v)return '';
+  if(type==='s')return strings[Number(v.textContent)]||'';
+  let n=Number(v.textContent);return Number.isFinite(n)?n:v.textContent;
+}
+function colName(j){let s='';for(j++;j;j=Math.floor((j-1)/26))s=String.fromCharCode(65+(j-1)%26)+s;return s;}
+function sheetXml(items){
+  const keys=[...new Set(items.flatMap(x=>Object.keys(x)))];
+  let lines=['<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'];
+  lines.push('<row r="1">'+keys.map((k,j)=>`<c r="${colName(j)}1" t="inlineStr"><is><t>${xmlesc(k)}</t></is></c>`).join('')+'</row>');
+  items.forEach((it,i)=>{
+    let row=i+2;
+    lines.push(`<row r="${row}">`+keys.map((k,j)=>{
+      let v=it[k]; if(v===null||v===undefined||v==='')return '';
+      let ref=colName(j)+row;
+      if(typeof v==='object'&&v.f){
+        let cache=v.v;
+        if(typeof cache==='number'&&Number.isFinite(cache))return `<c r="${ref}"><f>${xmlesc(v.f)}</f><v>${cache}</v></c>`;
+        return `<c r="${ref}" t="str"><f>${xmlesc(v.f)}</f><v>${xmlesc(cache??'')}</v></c>`;
+      }
+      return typeof v==='number'&&Number.isFinite(v)?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${xmlesc(v)}</t></is></c>`;
+    }).join('')+'</row>');
+  });
+  lines.push('</sheetData></worksheet>');
+  return lines.join('');
+}
+function writeFile(book,name){
+  const sheet=book.Sheets[book.SheetNames[0]];
+  const files={
+    '[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+    '_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+xmlesc(book.SheetNames[0])+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml':sheetXml(sheet.items||[])
+  };
+  const blob=new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const href=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),4000);
+}
+async function read(data){
+  let files=await unzip(new Uint8Array(data));
+  let sheetname=Object.keys(files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  let strings=[];
+  if(files['xl/sharedStrings.xml']){let d=xml(files['xl/sharedStrings.xml']);strings=Array.from(d.getElementsByTagName('si')).map(n=>n.textContent||'');}
+  let d=xml(files[sheetname]);let rs=Array.from(d.getElementsByTagName('row'));
+  let heads=[],items=[];
+  rs.forEach((r,index)=>{let rec={};for(let c of Array.from(r.getElementsByTagName('c'))){let col=colIndex(c.getAttribute('r'));if(col<0)continue;let val=cellValue(c,strings);if(index===0)heads[col]=String(val).trim();else if(heads[col])rec[heads[col]]=val;}if(index>0)items.push(rec);});
+  return {SheetNames:['Sheet1'],Sheets:{Sheet1:{items}}};
+}
+function parse_date_code(v){if(!Number.isFinite(Number(v)))return null;let d=new Date(Date.UTC(1899,11,30)+Math.round(Number(v))*86400000);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};}
+window.XLSX={utils:{json_to_sheet:(items)=>({items}),sheet_to_json:(o)=>o.items||[],book_new:()=>({SheetNames:[],Sheets:{}}),book_append_sheet:(b,s,n)=>{b.SheetNames.push(n);b.Sheets[n]=s;}},writeFile,read,SSF:{parse_date_code}};
+})();
+</script>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const {SCHEDULES,OLD_DEF,NEW,NEW_SUM,lookupDesignation,fmtLocalDate,toLatin,checkFivePercent}=window.__TCF_CALC__;
+  const bn=n=>new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2}).format(Math.round(n*100)/100);
+  const bn0=n=>new Intl.NumberFormat('bn-BD',{maximumFractionDigits:0}).format(Math.round(n));
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let results=[];
+
+  function parseDateVal(val){
+    if(!val&&val!==0)return null;
+    if(val instanceof Date)return isNaN(val)?null:new Date(val.getFullYear(),val.getMonth(),val.getDate());
+    if(typeof val==='number'){const d=XLSX.SSF.parse_date_code(val);return d?new Date(d.y,d.m-1,d.d):null;}
+    const t=String(val).trim();
+    let m=t.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/); if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+    m=t.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/); if(m)return new Date(+m[3],+m[2]-1,+m[1]);
+    return null;
+  }
+  function resolveGrade(catRaw,gradeRaw,desigRaw){
+    if(desigRaw){
+      const hit=lookupDesignation(desigRaw);
+      if(hit){
+        const gObj=SCHEDULES[hit.mode].find(x=>x.code===hit.grade);
+        if(gObj) return {mode:hit.mode,gObj};
+      }
+    }
+    const catStr=String(catRaw??'Ka').trim().toLowerCase();
+    const mode=(catStr.includes('kha')||catStr.includes('খ')||catStr.includes('staff')||catStr.includes('কর্মচারী'))?'Kha':'Ka';
+    const gStr=String(gradeRaw??'').trim().replace(/গ্রেড[- ]?/i,'').replace(/grade[- ]?/i,'').toLowerCase();
+    const gObj=SCHEDULES[mode].find(x=>x.code.toLowerCase()===gStr||String(x.min)===gStr||(gStr.includes('train')&&x.trainee));
+    return {mode,gObj};
+  }
+  function calcRow(r,rowNum){
+    if(!r.id&&!r.name&&!r.gross&&!r.basic&&!r.doj&&!r.grade&&!r.desig)return null;
+    const {mode,gObj}=resolveGrade(r.category,r.grade,r.desig);
+    if(!gObj)throw Error('গ্রেড বা পদবি সঠিক নয়');
+    const doj=parseDateVal(r.doj);
+    if(!doj)throw Error('তারিখ সঠিক নয়');
+    const med=r.med!==''&&r.med!=null?Number(toLatin(r.med)):OLD_DEF.med;
+    const tr=r.tr!==''&&r.tr!=null?Number(toLatin(r.tr)):OLD_DEF.tr;
+    const food=r.food!==''&&r.food!=null?Number(toLatin(r.food)):OLD_DEF.food;
+    const allowSum=med+tr+food;
+    let basic,house,oldGross;
+    if(r.basic!==''&&r.basic!=null){basic=Number(toLatin(r.basic));house=r.house!==''&&r.house!=null?Number(toLatin(r.house)):basic*0.5;oldGross=basic+house+allowSum;}
+    else{oldGross=Number(toLatin(r.gross));if(!isFinite(oldGross)||oldGross<=allowSum)throw Error('Gross কম');basic=(oldGross-allowSum)/1.5;house=basic*0.5;}
+    const elig=checkFivePercent(doj,gObj.trainee);
+    const inc=elig.ok?basic*0.05:0, b3=basic+inc, h3=b3*0.5, g3=b3+h3+allowSum, adj=g3+2000, fin=Math.max(adj,gObj.min);
+    const b5=(fin-NEW_SUM)/1.5, h5=b5*0.5;
+    const rn=rowNum;
+    // Columns: A=ID, B=Name, C=Designation, D=Category, E=Grade, F=Joining Date, G=Cur Basic, H=Cur House, I=Med, J=Tr, K=Food, L=Cur Gross, M=5% Elig, N=5% Inc, O=Gross after 5%, P=Gross+2000, Q=Gaz Min, R=Final Gross, S=New Basic, T=New House, U=New Med, V=New Tr, W=New Food, X=Total Inc, Y=Inc %, Z=Basis
+    const gazFormula=`IF(LEFT(D${rn},11)="Schedule Ka",IF(E${rn}="1",21500,IF(E${rn}="2",20000,IF(E${rn}="3",19202,IF(E${rn}="4",17000,13505)))),IF(E${rn}="1",26300,IF(E${rn}="2",22010,IF(E${rn}="3",21005,IF(E${rn}="4",17450,13610)))))`;
+    return {
+      _v:{oldGross,fin,inc,elig:elig.ok},
+      'Employee ID':r.id??'','Name':r.name??'','Designation':r.desig??'',
+      'Category':mode==='Ka'?'Schedule Ka (Worker)':'Schedule Kha (Staff)',
+      'Grade':gObj.code,'Joining Date':fmtLocalDate(doj),
+      'Current Basic':Math.round(basic*100)/100,'Current House Rent':Math.round(house*100)/100,
+      'Current Medical':med,'Current Transport':tr,'Current Food':food,
+      'Current Gross':{f:`G${rn}+H${rn}+I${rn}+J${rn}+K${rn}`,v:Math.round(oldGross*100)/100},
+      '5% Increment Eligible':{f:`IF(E${rn}="Trainee","No",IF(OR(YEAR(DATEVALUE(F${rn}))<=2023,AND(YEAR(DATEVALUE(F${rn}))=2024,MONTH(DATEVALUE(F${rn}))=12),AND(YEAR(DATEVALUE(F${rn}))=2025,MONTH(DATEVALUE(F${rn}))=12)),"Yes","No"))`,v:elig.ok?'Yes':'No'},
+      '5% Increment on Basic':{f:`IF(M${rn}="Yes",ROUND(G${rn}*0.05,2),0)`,v:Math.round(inc*100)/100},
+      'Gross after 5%':{f:`ROUND((G${rn}+N${rn})*1.5+I${rn}+J${rn}+K${rn},2)`,v:Math.round(g3*100)/100},
+      'Gross + 2000':{f:`ROUND(O${rn}+2000,2)`,v:Math.round(adj*100)/100},
+      'Gazette Minimum':{f:gazFormula,v:gObj.min},
+      'Final Gross':{f:`MAX(P${rn},Q${rn})`,v:Math.round(fin*100)/100},
+      'New Basic':{f:`ROUND((R${rn}-${NEW_SUM})/1.5,2)`,v:Math.round(b5*100)/100},
+      'New House Rent':{f:`ROUND(S${rn}*0.5,2)`,v:Math.round(h5*100)/100},
+      'New Medical':NEW.med,'New Transport':NEW.tr,'New Food':NEW.food,
+      'Total Increase':{f:`ROUND(R${rn}-L${rn},2)`,v:Math.round((fin-oldGross)*100)/100},
+      'Increase %':{f:`ROUND((R${rn}-L${rn})/L${rn}*100,2)`,v:Math.round(((fin-oldGross)/oldGross*100)*100)/100},
+      'Adjustment Basis':{f:`IF(Q${rn}>P${rn},"Gazette Minimum","2000 Increase")`,v:gObj.min>adj?'Gazette Minimum':'2000 Increase'}
+    };
+  }
+
+  $('templateBtn').addEventListener('click',()=>{
+    const sample=[
+      {'Employee ID':'1001','Name':'রহিম উদ্দিন','Designation':'Operator','Category':'','Grade':'','Joining Date':'2025-05-10','Current Gross':17500},
+      {'Employee ID':'1002','Name':'করিম মিয়া','Designation':'হেলপার','Category':'','Grade':'','Joining Date':'2025-12-05','Current Gross':14900},
+      {'Employee ID':'1003','Name':'সালমা বেগম','Designation':'Helper','Category':'','Grade':'','Joining Date':'2024-12-12','Current Gross':14300},
+      {'Employee ID':'1004','Name':'আরিফ হোসেন','Designation':'Accountant','Category':'','Grade':'','Joining Date':'2023-08-20','Current Gross':19500}
+    ];
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sample),'Employee Data');
+    XLSX.writeFile(wb,'FKL_Salary_2026_Template_v6.xlsx');
+    $('bulkStatus').textContent='নমুনা ফাইল ডাউনলোড শুরু হয়েছে (FKL_Salary_2026_Template_v6.xlsx)।';
+  });
+
+  $('excelFile').addEventListener('change',async e=>{
+    const file=e.target.files[0]; if(!file)return;
+    try{
+      const wb=await XLSX.read(await file.arrayBuffer());
+      const input=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      const keys=Object.keys(input[0]||{});
+      const find=(...n)=>keys.find(k=>n.includes(k.trim().toLowerCase()));
+      const idK=find('employee id','id','আইডি'),nameK=find('name','নাম'),desigK=find('designation','পদবি','পদবী');
+      const catK=find('category','schedule','তফসিল'),gradeK=find('grade','গ্রেড'),dojK=find('joining date','doj','যোগদানের তারিখ');
+      const grossK=find('current gross','gross','মোট বেতন'),basicK=find('current basic','basic','মূল মজুরি'),houseK=find('house rent','house','বাড়িভাড়া');
+      const medK=find('medical','চিকিৎসা'),trK=find('transport','যাতায়াত'),foodK=find('food','খাদ্য');
+      const out=[], errors=[];
+      input.forEach((row,i)=>{
+        try{
+          const res=calcRow({
+            id:idK?row[idK]:'',name:nameK?row[nameK]:'',desig:desigK?row[desigK]:'',
+            category:catK?row[catK]:'',grade:gradeK?row[gradeK]:'',doj:dojK?row[dojK]:'',
+            gross:grossK?row[grossK]:'',basic:basicK?row[basicK]:'',house:houseK?row[houseK]:'',
+            med:medK?row[medK]:'',tr:trK?row[trK]:'',food:foodK?row[foodK]:''
+          },i+2);
+          if(res)out.push(res);
+        }catch(err){errors.push(`Row ${i+2}: ${err.message}`);}
+      });
+      results=out;
+      if(!out.length) throw Error('কোনো বৈধ রেকর্ড পাওয়া যায়নি। '+errors.slice(0,3).join(' | '));
+      $('stTotal').textContent=bn0(out.length);
+      $('stInc').textContent=bn0(out.filter(x=>x._v.elig).length);
+      $('stOld').textContent=bn0(out.reduce((s,x)=>s+x._v.oldGross,0))+' ৳';
+      $('stDelta').textContent='+'+bn0(out.reduce((s,x)=>s+(x._v.fin-x._v.oldGross),0))+' ৳';
+      $('bulkStats').classList.remove('hidden');
+      $('bulkTable').innerHTML='<tr><th>আইডি</th><th>নাম</th><th>পদবি</th><th>গ্রেড</th><th>৫%?</th><th>বর্তমান</th><th>নতুন</th><th>বৃদ্ধি</th></tr>'+
+        out.slice(0,100).map(x=>`<tr><td>${esc(x['Employee ID'])}</td><td>${esc(x.Name)}</td><td>${esc(x.Designation)}</td><td>${esc(x.Grade)}</td><td>${x._v.elig?'হ্যাঁ':'না'}</td><td class="n">${bn(x._v.oldGross)}</td><td class="n">${bn(x._v.fin)}</td><td class="n">${bn(x._v.fin-x._v.oldGross)}</td></tr>`).join('');
+      $('bulkTableWrap').style.display='block';
+      $('exportBtn').style.display='inline-flex';
+      $('bulkStatus').textContent=`মোট ${out.length} জনের হিসাব প্রস্তুত।`+(errors.length?` (${errors.length}টি রোতে সমস্যা)`:'');
+    }catch(err){$('bulkStatus').textContent='সমস্যা: '+err.message;}
+  });
+
+  $('exportBtn').addEventListener('click',()=>{
+    if(!results.length)return;
+    const clean=results.map(({_v,...rest})=>rest);
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(clean),'Salary Calculation 2026');
+    XLSX.writeFile(wb,'FKL_Salary_Calculation_2026_Formulas_v6.xlsx');
+  });
+})();
+</script>
+</body>
+</html>
